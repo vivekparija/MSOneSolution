@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+  service1:
+    build:
+      context: ./WebApplication1   # folder where Service1.csproj and Dockerfile exist//C:\Users\Vivek\source\repos\SampleSolution\MSOneSolution\WebApplication1\Dockerfile
+      dockerfile: Dockerfile
+    ports:
+      - "5116:8080"
+    depends_on:
+      - rabbitmq
+      - service2
+    #   - service3
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+
+  service2:
+    build:
+      context: ./WebApplication3
+      dockerfile: Dockerfile
+    ports:
+      - "5163:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+    healthcheck:
+     test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+     interval: 5s
+     retries: 5
+  # service3:
+  #   build:
+  #     context: ./WebApplication3
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "5003:80"
