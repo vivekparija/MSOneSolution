@@ -27,3 +27,8 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "WebApplication1.dll"]
+
+# # Install vsdbg for remote debugging
+# RUN apt-get update && \
+#     apt-get install -y unzip curl && \
+#     curl -sSL https://aka.ms/vsdbg/download/dotnet/vsdbg/latest/vsdbg-linux.tar.gz | tar -xz -C /vsdbg

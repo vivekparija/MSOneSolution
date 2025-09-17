@@ -1,4 +1,7 @@
 
+using MassTransit;
+using Shared.Messages;
+
 namespace WebApplication3
 {
 	public class Program
@@ -8,7 +11,22 @@ namespace WebApplication3
 			var builder = WebApplication.CreateBuilder(args);
 
 			// Add services to the container.
-
+			builder.Services.AddMassTransit(x =>
+			{
+				 x.AddConsumer<PersonConsumer>();
+				x.UsingRabbitMq((context, cfg) =>
+				{
+					cfg.Host("rabbitmq", "/", h =>
+					{
+						h.Username("guest");
+						h.Password("guest");
+					});
+					cfg.ReceiveEndpoint("person-message-queue", e =>
+							{
+								e.ConfigureConsumer<PersonConsumer>(context);
+							});
+				});
+			});
 			builder.Services.AddControllers();
 			// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 			builder.Services.AddEndpointsApiExplorer();
@@ -19,8 +37,8 @@ namespace WebApplication3
 			// Configure the HTTP request pipeline.
 			//if (app.Environment.IsDevelopment())
 			//{
-				app.UseSwagger();
-				app.UseSwaggerUI();
+			app.UseSwagger();
+			app.UseSwaggerUI();
 			//}
 
 			app.UseHttpsRedirection();

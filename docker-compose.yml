@@ -15,7 +15,7 @@ services:
       context: ./WebApplication1   # folder where Service1.csproj and Dockerfile exist//C:\Users\Vivek\source\repos\SampleSolution\MSOneSolution\WebApplication1\Dockerfile
       dockerfile: Dockerfile
     ports:
-      - "5116:8080"
+      - "8080"
     depends_on:
       - rabbitmq
       - service2

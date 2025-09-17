@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Docker .NET Core Launch",
+            "type": "coreclr",
+            "request": "launch",
+            // "preLaunchTask": "docker-run: debug",
+            "program": "/app/WebApplication1.dll", // Update with your DLL name if different
+            "pipeTransport": {
+                "pipeProgram": "docker",
+                "pipeArgs": [
+                    "exec",
+                    "-i",
+                    "service1" // Update with your container name
+                ],
+                "debuggerPath": "/vsdbg/vsdbg", // Path to vsdbg in the container
+                "quoteArgs": false
+            },
+            "sourceFileMap": {
+                "/app": "${workspaceFolder}"
+            }
+        }
+    ]
+}
